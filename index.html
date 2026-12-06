@@ -143,6 +143,19 @@ td.n { font-variant-numeric: tabular-nums; }
 .state.early { color: var(--warn); }
 .state.later { color: var(--muted); }
 
+
+/* videos: click to load, nothing from YouTube until play */
+.vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.vid { margin: 0; background: var(--surface); border: var(--rule); display: grid; }
+.vid .play, .vid iframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-bottom: var(--rule); padding: 0; background: var(--nav); cursor: pointer; overflow: hidden; }
+.vid .play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid .tri { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; transform: translate(-50%, -50%); background: var(--fill); border: var(--rule); border-color: var(--fill); }
+.vid .tri::after { content: ""; position: absolute; left: 21px; top: 15px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent var(--on-fill); }
+.vid .play:hover .tri { background: var(--on-fill); border-color: var(--on-fill); }
+.vid .play:hover .tri::after { border-left-color: var(--fill); }
+.vid .dur { position: absolute; right: 8px; bottom: 8px; background: var(--nav); color: var(--nav-on); font-size: 12px; font-weight: 700; padding: 2px 6px; }
+.vid figcaption { padding: 12px 16px 14px; display: grid; gap: 2px; }
+
 /* two column */
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
@@ -185,6 +198,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
     <a class="wordmark" href="#top">Soap Bros <span>Platforms</span></a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
+      <a href="#watch">Watch</a>
       <a href="#layers">Layers</a>
       <a href="#clouds">Clouds</a>
       <a href="#dials">Dials</a>
@@ -258,6 +272,26 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
     <div class="split">
       <div class="panel card"><h3>The same files everywhere</h3><p>Dev, staging and prod use identical unit files. Only a small settings file per environment differs, so what you tested is what you ship.</p></div>
       <div class="panel card"><h3>One pinned toolchain</h3><p>Checks run in a single container image with every tool at an exact version, pinned by digest. The same image runs on a laptop, in CI and on a build runner.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="watch" aria-labelledby="h-watch">
+  <div class="side">Watch</div>
+  <div class="main">
+    <div class="head">
+      <h2 id="h-watch">See the portal in action</h2>
+      <p>Eight short walk-throughs of the Bathhouse developer portal, from the home page to the docs. A video loads from YouTube only when you press play.</p>
+    </div>
+    <div class="vids">
+      <figure class="vid"><button type="button" class="play" data-id="3WmWpxQmFRE" aria-label="Play: Bathhouse 1, Home"><img src="https://i.ytimg.com/vi/3WmWpxQmFRE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:19</span></button><figcaption><span class="tag">Bathhouse 1</span><h4>Home</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="jnoAKrhVRx8" aria-label="Play: Bathhouse 2, Modules"><img src="https://i.ytimg.com/vi/jnoAKrhVRx8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:24</span></button><figcaption><span class="tag">Bathhouse 2</span><h4>Modules</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="TMUqUiA66og" aria-label="Play: Bathhouse 3, Map"><img src="https://i.ytimg.com/vi/TMUqUiA66og/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:19</span></button><figcaption><span class="tag">Bathhouse 3</span><h4>Map</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="VMIUoJ077DA" aria-label="Play: Bathhouse 4, Module detail"><img src="https://i.ytimg.com/vi/VMIUoJ077DA/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:16</span></button><figcaption><span class="tag">Bathhouse 4</span><h4>Module detail</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="qMeLTTeIqH8" aria-label="Play: Bathhouse 5, Build a stack"><img src="https://i.ytimg.com/vi/qMeLTTeIqH8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:27</span></button><figcaption><span class="tag">Bathhouse 5</span><h4>Build a stack</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="cXVegHfjMho" aria-label="Play: Bathhouse 6, Build an application"><img src="https://i.ytimg.com/vi/cXVegHfjMho/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:34</span></button><figcaption><span class="tag">Bathhouse 6</span><h4>Build an application</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="0Q3h39FGPOg" aria-label="Play: Bathhouse 7, Requests"><img src="https://i.ytimg.com/vi/0Q3h39FGPOg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:21</span></button><figcaption><span class="tag">Bathhouse 7</span><h4>Requests</h4></figcaption></figure>
+      <figure class="vid"><button type="button" class="play" data-id="uyJNksp3CqE" aria-label="Play: Bathhouse 8, Docs"><img src="https://i.ytimg.com/vi/uyJNksp3CqE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="tri" aria-hidden="true"></span><span class="dur num">0:14</span></button><figcaption><span class="tag">Bathhouse 8</span><h4>Docs</h4></figcaption></figure>
     </div>
   </div>
 </section>
@@ -482,5 +516,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
 <footer>
   <div class="wrap"><span>© 2026 Soap Bros Platforms</span><span>A Soap Bros game studio company</span></div>
 </footer>
+<script>
+document.querySelectorAll(".vid .play").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+    f.title = b.getAttribute("aria-label").replace("Play: ", "");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  });
+});
+</script>
 </body>
 </html>
