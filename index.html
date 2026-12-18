@@ -346,6 +346,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
       <p>These are the dials we set with you at the start and keep adjustable afterwards.</p>
     </div>
     <div class="cards">
+      <article class="panel card"><h4>Setup file</h4><p>One file, <code>platform-setup.yaml</code>, picks your clouds and features. Change it later with one pull request.</p></article>
       <article class="panel card"><h4>Cloud</h4><p>Azure, AWS or Google Cloud. Add a second later.</p></article>
       <article class="panel card"><h4>Size</h4><p>Small, standard or a full landing zone. Each size only adds to the one below, so you grow without a rebuild.</p></article>
       <article class="panel card"><h4>Network shape</h4><p>One segmented network, isolated networks joined by private endpoints, a shared network, or hub and spoke. Your address plan.</p></article>
@@ -373,7 +374,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; fle
       <div class="panel card"><h3>A catalog of what exists</h3>
         <ul class="list"><li>Every building block, with its cloud and lifecycle</li><li>A modules page that lays them out in apply order, foundations first, so you can see what you need before something else</li><li>Filter by cloud, share a link to a filtered view</li><li>Sign in with GitHub</li></ul></div>
       <div class="panel card"><h3>Forms that open pull requests</h3>
-        <ul class="list"><li>One form per cloud to start a stack</li><li>A form to add an app to a cluster, built from the same small data files</li><li>Data products and access on Azure</li><li>The pull request is the record: who asked, what changed, who approved</li></ul></div>
+        <ul class="list"><li>One form per cloud to start a stack</li><li>A form to add an app to a cluster, built from the same small data files</li><li>Data products and access on Azure</li><li>A database by form: PostgreSQL or MySQL, with its password kept in Key Vault or OpenBao for the app to read</li><li>Budgets per subscription, with alerts at 50, 80 and 100 percent, and the spend shown in the portal</li><li>Estate discovery: a read-only collector writes one inventory file per existing account for a person to review, and the builder shows it so you can extend it or build beside it</li><li>The pull request is the record: who asked, what changed, who approved</li></ul></div>
     </div>
     <p>The look is pluggable. The default is the calm mineral look of this page. A client gets their own names, colours and logo. Nothing in a client copy carries our internal names unless they pick them.</p>
     <p class="note">The portal runs locally in development mode. It is not deployed anywhere yet.</p>
