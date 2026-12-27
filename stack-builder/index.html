@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free stack builder</title>
+<meta name="claude:search" content="A free cloud stack builder from Soap Bros Platforms. Pick a cloud, a size and what you need, and see every building block it takes, why it is there and the order to build it in. Shown as an exploded stack of layers on a pale mineral ground. Also known as a cloud architecture planner.">
+<meta name="description" content="Pick what you need on Azure, AWS or Google Cloud. See every piece it takes, why it is there and the order to build it in. Free, no sign-up.">
+<meta property="og:title" content="Free stack builder, by Soap Bros Platforms">
+<meta property="og:description" content="Pick what you need on Azure, AWS or Google Cloud and see every piece it takes.">
+<meta name="color-scheme" content="light dark">
+<script>try{const t=localStorage.getItem("theme");if(self===top&&t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Strata, the look of soapbros.github.io: mineral ground, near-black ink, 2px rules, square corners, no shadows. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#DCE3E1, #121A19); --surface: light-dark(#FFFFFF, #1B2625); --raised: light-dark(#CFD8D6, #263433);
+  --ink: light-dark(#14201F, #B9C7C4); --text: light-dark(#14201F, #E4ECEA); --muted: light-dark(#3F4E4C, #A9B8B5);
+  --link: light-dark(#0A5A6E, #6CC4DA); --nav: light-dark(#14201F, #0B1110); --nav-text: light-dark(#B9C7C4, #A9B8B5);
+  --fill: light-dark(#14201F, #E4ECEA); --on-fill: light-dark(#DCE3E1, #121A19); --warn-bg: light-dark(#F8E9CC, #3A2A12);
+  --side: light-dark(#0A5A6E, #2F7F93); --deep: light-dark(#073F4D, #1E5868); --lit: light-dark(#4F9DB0, #9ADBEB);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rule: 2px solid var(--ink);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 90px; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 16px/1.55 var(--font); overflow-x: clip; }
+a { color: var(--link); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 800; letter-spacing: -.04em; line-height: .98; }
+h2 { font-size: clamp(26px, 3.4vw, 38px); }
+h3 { font-size: 18px; }
+p { margin: 0; max-width: 66ch; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)); }
+.muted { color: var(--muted); }
+
+.top { background: var(--nav); color: var(--nav-text); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 12px; }
+.wordmark { color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; }
+.wordmark span { font-weight: 500; color: var(--nav-text); }
+.theme { font-size: 13px; font-weight: 600; background: none; border: 1px solid var(--nav-text); padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+
+.intro { display: grid; gap: 16px; padding-block: 44px 32px; border-bottom: var(--rule); }
+.intro > p { font-size: 18px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 600; font-size: 15px; line-height: 1.2; padding: 10px 18px; text-decoration: none; background: var(--fill); color: var(--on-fill); border: 2px solid var(--fill); cursor: pointer; }
+.btn:hover { background: transparent; color: var(--text); border-color: var(--ink); }
+.btn.alt { background: transparent; color: var(--text); border-color: var(--ink); }
+.btn.alt:hover { background: var(--fill); color: var(--on-fill); }
+.btn.small { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+
+.work { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 40px; padding-block: 36px 56px; align-items: start; }
+form { display: grid; gap: 28px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0; }
+legend { padding: 0 0 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+.opt { display: grid; grid-template-columns: 22px 1fr; gap: 2px 12px; align-items: start; padding: 11px 14px; background: var(--surface); border: var(--rule); margin-top: -2px; cursor: pointer; position: relative; }
+.opt:first-of-type { margin-top: 0; }
+.opt:hover { background: var(--raised); }
+.opt input { appearance: none; width: 20px; height: 20px; margin: 2px 0 0; border: var(--rule); background: var(--ground); cursor: pointer; }
+.opt input:checked { background: var(--side); box-shadow: inset 0 0 0 3px var(--ground); }
+.opt input[type=radio] { border-radius: 50%; }
+.opt b { font-weight: 600; line-height: 1.35; }
+.opt small { grid-column: 2; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.opt.off { cursor: default; background: transparent; border-style: dashed; color: var(--muted); }
+.opt.off b { font-weight: 500; }
+.across { grid-template-columns: repeat(3, 1fr); }
+.across .opt { margin: 0 0 0 -2px; grid-template-columns: 1fr; justify-items: start; gap: 8px; }
+.across .opt:first-of-type { margin-left: 0; }
+
+.stackhead { display: grid; gap: 10px; }
+#sum { max-width: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--muted); }
+.dot { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--side); flex: none; }
+.dot.solid { background: var(--side); }
+.key .dot { margin-right: 7px; vertical-align: -2px; }
+
+.floors { position: relative; margin-top: 20px; }
+.floors::before { content: ""; position: absolute; left: 104px; top: 40px; bottom: 60px; border-left: 2px dashed var(--ink); opacity: .55; }
+.floor { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 24px; align-items: center; padding-block: 12px; position: relative; }
+.floor + .floor { border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.floor svg { width: 210px; height: auto; display: block; overflow: visible; }
+.floor h3 { margin-bottom: 8px; }
+.floor h3 span { font-weight: 500; color: var(--muted); font-size: 15px; letter-spacing: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap: 8px; align-items: start; }
+.tile { width: 100%; text-align: left; background: var(--surface); border: var(--rule); padding: 9px 12px; cursor: pointer; display: grid; grid-template-columns: 13px 1fr; gap: 0 10px; min-height: 60px; align-content: start; }
+.tile:hover { background: var(--raised); }
+.tile .dot { margin-top: 5px; }
+.tile b { font-weight: 600; font-size: 15px; line-height: 1.4; }
+.tile small { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.tile .more { display: none; grid-column: 1 / -1; font-size: 14px; line-height: 1.45; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ink); }
+.tile[aria-expanded=true] .more { display: grid; gap: 6px; }
+.tile[aria-expanded=true] { grid-column: 1 / -1; }
+.tile.new { animation: drop .4s steps(2) 2; }
+@keyframes drop { 50% { background: var(--lit); } }
+.cube { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.slab { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+
+.lead { border-top: var(--rule); padding-block: 48px 56px; display: grid; gap: 28px; }
+.fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); background: var(--surface); border: var(--rule); }
+.fit > div { padding: 28px; display: grid; gap: 16px; align-content: start; }
+.fit > div:first-child { background: var(--fill); color: var(--on-fill); }
+.fit strong.name { font-size: clamp(44px, 6vw, 72px); font-weight: 800; letter-spacing: -.045em; line-height: .95; }
+.fit ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.part { display: grid; gap: 3px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+.part:last-child { border: 0; padding-bottom: 0; }
+.part small { font-size: 14px; color: var(--muted); }
+.note { border: var(--rule); background: var(--warn-bg); padding: 14px 18px; font-size: 15px; max-width: none; }
+details.text summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+details.text summary::before { content: "+"; width: 22px; font-weight: 800; }
+details.text[open] summary::before { content: "–"; }
+pre { margin: 0; padding: 18px; background: var(--surface); border: var(--rule); overflow: auto; max-height: 460px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+
+.bar { position: sticky; bottom: 0; z-index: 2; background: var(--nav); color: #fff; border-top: 2px solid var(--nav-text); }
+.bar .wrap { display: flex; align-items: center; gap: 8px 20px; padding-block: 10px; }
+.bar p { flex: 1; max-width: none; font-size: 15px; line-height: 1.35; }
+.bar small { display: block; color: var(--nav-text); font-size: 13px; }
+.bar a { color: #14201F; background: #DCE3E1; font-weight: 600; font-size: 14px; text-decoration: none; padding: 12px 16px; white-space: nowrap; }
+.bar a:focus-visible { outline-color: #6CC4DA; }
+footer { background: var(--nav); color: var(--nav-text); font-size: 14px; }
+footer .wrap { display: grid; gap: 6px; padding-block: 24px; }
+footer a { color: #fff; }
+
+@media (max-width: 1000px) { .work { grid-template-columns: minmax(0, 1fr); } .list2 { display: grid; grid-template-columns: 1fr 1fr; } .list2 legend { grid-column: 1 / -1; } .list2 .opt { margin: -2px 0 0 -2px; } }
+@media (max-width: 760px) { .fit { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .list2 { display: grid; grid-template-columns: minmax(0, 1fr); } .list2 .opt { margin-left: 0; }
+  .floors::before { display: none; }
+  .floor { grid-template-columns: minmax(0, 1fr); } .floor svg { width: 150px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bar small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bar a + a { display: none; }
+  .intro { padding-block: 28px 24px; } .fit > div { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile.new { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="https://soapbros.github.io/">Soap Bros <span>Platforms</span></a>
+  <button type="button" class="theme" id="theme">Dark mode</button>
+</div></header>
+
+<main>
+<section class="wrap intro">
+  <h1>Free stack builder</h1>
+  <p>Pick what you need. You’ll see every piece it takes in the cloud, why each one is there, and the order to build it in. No sign-up, and your picks stay in this browser.</p>
+  <div class="row" id="presets"><span class="muted">Start from:</span></div>
+</section>
+
+<div class="wrap work">
+  <form id="form"></form>
+  <section aria-labelledby="h-stack" id="stack">
+    <div class="stackhead">
+      <h2 id="h-stack"></h2>
+      <p class="muted" id="sum"></p>
+      <div class="key"><span><i class="dot solid"></i>You asked for it</span><span id="auto"><i class="dot"></i>Added because something needs it</span></div>
+    </div>
+    <div class="floors" id="floors"></div>
+  </section>
+</div>
+
+<section class="wrap lead" id="plan" aria-labelledby="h-plan">
+  <h2 id="h-plan">What this leads to</h2>
+  <div class="fit">
+    <div><span>Of our three packages, the closest fit is</span><strong class="name" id="offer"></strong><ul id="because"></ul></div>
+    <div id="parts"></div>
+  </div>
+  <p class="note" id="left" hidden></p>
+  <p>The plan is yours to keep, and you can build it without us. If you’d like us to build it with you, send it over and we’ll reply with questions and a price.</p>
+  <div class="row">
+    <a class="btn" id="mail" href="#">Email us this plan</a>
+    <button type="button" class="btn alt" id="copy">Copy the plan</button>
+    <button type="button" class="btn alt" id="save">Download it</button>
+    <button type="button" class="btn alt" id="share">Copy a link</button>
+    <span class="muted" id="said" role="status"></span>
+  </div>
+  <p class="muted">Email button not opening? Write to <b id="addr"></b> and paste the plan in.</p>
+  <details class="text"><summary>Read the plan as text</summary><pre id="text" tabindex="0"></pre></details>
+</section>
+</main>
+
+<div class="bar"><div class="wrap"><p aria-live="polite"><b id="now"></b><small id="change"></small></p><a href="#stack" id="go">See the stack</a><a href="#plan">Get the plan</a></div></div>
+<footer><div class="wrap"><span>© 2026 Soap Bros Platforms, a Soap Bros game studio company</span><span>All product names belong to their owners. They say what a block is and do not imply endorsement.</span></div></footer>
+
+<script>
+// What a set of answers leads to. Pure logic, no page: the page and the tests both use it.
+// `data` is what build.py makes from choices.json, the profiles and the unit graph.
+const Stack = (() => {
+  const GOALS = ['new', 'exit', 'both'];
+  const byId = (list, id) => list.find(x => x.id === id);
+
+  /** '#azure-new-one-containers-kit-loki' -> answers. Unknown words are ignored. */
+  function parse(data, slug) {
+    const words = String(slug || '').replace(/^#/, '').toLowerCase().split('-');
+    const pick = (ids, fallback) => words.find(w => ids.includes(w)) || fallback;
+    return {
+      cloud: pick(Object.keys(data.clouds), 'azure'),
+      goal: pick(GOALS, 'new'),
+      size: pick(data.sizes.map(s => s.id), 'one'),
+      needs: data.needs.map(n => n.id).filter(id => words.includes(id)),
+      extras: data.extras.map(e => e.id).filter(id => words.includes(id)),
+      logs: words.includes('loki') ? 'loki' : 'victoria',
+    };
+  }
+
+  function slug(a) {
+    if (a.goal === 'exit') return [a.cloud, 'exit', ...a.extras.filter(e => e === 'portal')].join('-');
+    return [a.cloud, a.goal, a.size, ...a.needs, ...a.extras,
+      ...(a.extras.includes('kit') && a.logs === 'loki' ? ['loki'] : [])].join('-');
+  }
+
+  const offers = (data, cloud, needId) => !!byId(data.needs, needId).units[cloud];
+
+  function resolve(data, a) {
+    const building = a.goal !== 'exit';
+    const leaving = a.goal !== 'new';
+    const cloud = data.clouds[a.cloud];
+    const extras = a.extras.filter(e => building || e === 'portal');
+    const kit = extras.includes('kit');
+
+    // 1. What was asked for, unit by unit, with the words that explain it.
+    const why = new Map();
+    const ask = (units, text, solid) => units.forEach(u => { if (!why.has(u)) why.set(u, { text, solid }); });
+    if (building) {
+      ask(cloud.base, 'Every setup starts with this', false);
+      const size = byId(data.sizes, a.size);
+      ask(size.adds[a.cloud], `Comes with “${size.title}”`, true);
+      for (const n of data.needs) {
+        if (!n.units[a.cloud]) continue;
+        if (a.needs.includes(n.id)) ask(n.units[a.cloud], `You asked for “${n.title}”`, true);
+        else if (n.id === 'containers' && kit) ask(n.units[a.cloud], 'The cluster add-ons need a cluster', false);
+      }
+    }
+
+    // 2. Everything those need, in the order it has to be built.
+    // Accounts and company-wide rules go first: the rest is created inside them.
+    const blockOf = u => cloud.blocks.find(b => b.units.includes(u));
+    const first = u => !cloud.base.includes(u) && blockOf(u).layer === 'ground';
+    const picks = [...why.keys()].sort((x, y) => first(y) - first(x));
+    const needs = picks.some(u => cloud.org.includes(u)) ? cloud.requires.tiered : cloud.requires.flat;
+    const units = [];
+    const seen = new Set();
+    const neededBy = new Map();
+    const visit = u => {
+      if (seen.has(u)) return;
+      seen.add(u);
+      for (const d of needs[u]) {
+        if (!neededBy.has(d)) neededBy.set(d, u);
+        visit(d);
+      }
+      units.push(u);
+    };
+    picks.forEach(visit);
+
+    // 3. Units grouped into the blocks a visitor sees.
+    const blocks = [];
+    for (const u of units) {
+      const b = blockOf(u);
+      if (blocks.some(x => x.title === b.title)) continue;
+      const mine = units.filter(x => b.units.includes(x));
+      const asked = mine.map(x => why.get(x)).filter(Boolean);
+      const reason = asked.find(x => x.solid) || asked[0]
+        || { text: `Needed by “${blockOf(neededBy.get(u)).title}”`, solid: false };
+      blocks.push({ title: b.title, service: b.service, layer: b.layer, line: b.line, why: reason.text, solid: reason.solid });
+    }
+    const on = id => id === 'exit' ? leaving : extras.includes(id);
+    for (const b of data.extraBlocks) {
+      if (!on(b.extra) || (b.logs && b.logs !== a.logs) || (b.building && !building)) continue;
+      const why2 = b.extra === 'exit' ? 'Part of a tested way out' : `You asked for “${byId(data.extras, b.extra).title}”`;
+      blocks.push({ title: b.title, service: b.service, layer: b.layer, line: b.line, why: why2, solid: true });
+    }
+    const layers = data.layers
+      .map(l => ({ ...l, blocks: blocks.filter(b => b.layer === l.id) }))
+      .filter(l => l.blocks.length);
+
+    return { building, leaving, units, blocks, layers, ...offer(data, a, { building, leaving, extras, kit }) };
+  }
+
+  /** Which configuration fits, why, and which parts it is made of. */
+  function offer(data, a, { building, leaving, extras, kit }) {
+    const names = [];
+    const because = [];
+    if (leaving) {
+      names.push('Exit');
+      because.push('You want a way out of your cloud that has been tested, not only written down.');
+    }
+    if (building) {
+      const size = byId(data.sizes, a.size);
+      const grow = a.size !== 'one' || kit;
+      names.push(grow ? 'Grow' : 'Start');
+      if (a.size !== 'one') because.push(`“${size.title}” needs more than the small foundation.`);
+      if (kit) because.push('Cluster add-ons come with Grow.');
+      if (!grow) because.push('One team on one cloud fits the small foundation. You can move up later by adding blocks.');
+    }
+    const parts = [building && 'foundation', kit && 'kit', extras.includes('starter') && 'starter',
+      extras.includes('portal') && 'portal', leaving && 'exit'].filter(Boolean);
+    const normal = [...(building ? ['starter'] : []), 'portal'];
+    const leftOut = normal.filter(p => !parts.includes(p));
+    return { offer: names.join(' + '), because, parts, leftOut };
+  }
+
+  /** The plan as Markdown, to copy, save or send. */
+  function plan(data, a, link) {
+    const r = resolve(data, a);
+    const cloud = data.clouds[a.cloud].name;
+    const needs = data.needs.filter(n => a.needs.includes(n.id) && n.units[a.cloud]).map(n => n.title);
+    const out = [`# ${r.building ? `Stack plan for ${cloud}` : `Exit plan for ${cloud}`}`, ''];
+    if (r.building) out.push(`- Size: ${byId(data.sizes, a.size).title}`, `- Needs: ${needs.join(', ') || 'none picked'}`);
+    if (r.leaving) out.push('- Includes a tested way out');
+    out.push(`- Fits: ${r.offer}`);
+    if (link) out.push(`- Open it again: ${link}`);
+    out.push('', '## The stack, top to bottom');
+    for (const l of r.layers) {
+      out.push('', `### ${l.title}`, '');
+      for (const b of l.blocks) out.push(`- **${b.title}** (${b.service}): ${b.line} ${b.why}.`);
+    }
+    if (r.building) {
+      out.push('', '## Build order', '', `${a.size === 'regulated' ? 'Accounts and company-wide rules are built once. The rest' : 'This'} is one environment. Dev, staging and production repeat it with their own settings.`, '');
+      const cloudBlocks = data.clouds[a.cloud].blocks;
+      r.blocks.filter(b => cloudBlocks.some(c => c.title === b.title)).forEach((b, i) => out.push(`${i + 1}. ${b.title} (${b.service})`));
+    }
+    out.push('', '## What has been proven', '');
+    for (const p of r.parts) out.push(`- **${data.parts[p].title}:** ${proof(data, a, p)}`);
+    out.push('', `Made with the Soap Bros Platforms stack builder. Questions: ${data.contact}`);
+    return `${out.join('\n')}\n`;
+  }
+
+  const proof = (data, a, p) => [data.parts[p].proof, data.parts[p][a.cloud]].filter(Boolean).join(' ');
+
+  return { parse, slug, resolve, plan, offers, proof };
+})();
+
+{
+const DATA = {"layers":[{"id":"exit","title":"Way out"},{"id":"front","title":"Front door"},{"id":"cluster","title":"On the cluster"},{"id":"watch","title":"Watching"},{"id":"run","title":"Running"},{"id":"data","title":"Data"},{"id":"identity","title":"Keys and access"},{"id":"network","title":"Network"},{"id":"ground","title":"Accounts and rules"}],"extras":[{"id":"kit","title":"Cluster add-ons","hint":"Traffic, certificates, policy, metrics and logs","needs":"containers"},{"id":"starter","title":"A starting point for new apps","hint":"New repositories with checks built in"},{"id":"portal","title":"A developer portal","hint":"One place to see what exists and ask for more"}],"extraBlocks":[{"extra":"kit","title":"Delivery","service":"Argo CD","layer":"cluster","line":"Keeps every cluster matching the files in your repository."},{"extra":"kit","title":"Certificates","service":"cert-manager","layer":"cluster","line":"Issues and renews TLS certificates."},{"extra":"kit","title":"Traffic in","service":"Envoy Gateway","layer":"cluster","line":"Routes requests to the right app through the Gateway API."},{"extra":"kit","title":"Policy","service":"Kyverno","layer":"cluster","line":"Refuses containers that run as root, have no memory limit or have no exact version."},{"extra":"kit","title":"Secret delivery","service":"External Secrets","layer":"cluster","line":"Brings secrets from the secret store to the app that needs them."},{"extra":"kit","title":"Secret store","service":"OpenBao","layer":"cluster","line":"Open-source store for secrets, certificates and keys that you run yourself."},{"extra":"kit","title":"Metrics and alerts","service":"Prometheus and Grafana","layer":"cluster","line":"Metrics, alerts and dashboards."},{"extra":"kit","title":"Databases in the cluster","service":"CloudNativePG","layer":"cluster","line":"Runs PostgreSQL inside the cluster for smaller apps."},{"extra":"kit","title":"Telemetry intake","service":"OpenTelemetry Collector","layer":"cluster","line":"One address where apps send metrics and logs."},{"extra":"kit","logs":"victoria","title":"Log search","service":"VictoriaLogs","layer":"cluster","line":"Stores the cluster’s logs and lets you search them."},{"extra":"kit","logs":"loki","title":"Log search","service":"Loki","layer":"cluster","line":"Stores the cluster’s logs and lets you search them."},{"extra":"starter","title":"App starter","service":"GitHub template","layer":"front","line":"A new repository that already has tests, scans and a release path."},{"extra":"starter","title":"Pinned toolchain","service":"Container image","layer":"front","line":"The same tools at the same versions on a laptop and in the pipeline."},{"extra":"portal","title":"Developer portal","service":"Backstage","layer":"front","line":"A catalogue of what you run, with your own name and logo on it."},{"extra":"portal","building":true,"title":"Request forms","service":"Pull requests","layer":"front","line":"Each form opens a pull request that a person reviews."},{"extra":"exit","title":"Account scan","service":"Read-only","layer":"exit","line":"Lists what you run today and what depends on what."},{"extra":"exit","title":"Exit plan","service":"Written review","layer":"exit","line":"What to move, in which order, and what ties you to this cloud."},{"extra":"exit","title":"Rehearsal","service":"Second cluster","layer":"exit","line":"Backs up one app, rebuilds it somewhere else and compares every row and file."},{"extra":"exit","title":"Timed report","service":"Pass or fail","layer":"exit","line":"How long each step took and whether anything went missing."}],"parts":{"foundation":{"title":"Foundation","line":"Network, access, data and the cluster for one cloud, as OpenTofu code you keep.","proof":"Checked offline on every change. Not applied to a real cloud account yet."},"kit":{"title":"Cluster kit","line":"The add-ons every cluster needs, from one set of files.","proof":"Every chart renders offline. The full set has not been installed on a cluster yet."},"starter":{"title":"App starter","line":"New repositories that start with the checks already in place.","proof":"Built. No client has used it yet."},"portal":{"title":"Developer portal","line":"The front door for your teams, in your own brand.","proof":"Runs locally. Not deployed for a client yet."},"exit":{"title":"Exit pack","line":"Scan, plan, rehearse and report.","proof":"The rehearsal has passed on our own sample shop, between two local clusters. The scan has not run on a client account yet.","gcp":"On Google Cloud the scan still needs some steps done by hand."}},"presets":[{"title":"First product","slug":"azure-new-one-containers-postgres-files-spend-starter-portal"},{"title":"Several teams","slug":"aws-new-several-containers-postgres-files-web-spend-keyless-kit-starter-portal"},{"title":"Bank or insurer","slug":"azure-both-regulated-containers-postgres-files-web-office-outbound-spend-findings-keyless-kit-starter-portal"},{"title":"Exit plan only","slug":"aws-exit-portal"}],"contact":"info@soapbros.dev","clouds":{"azure":{"name":"Azure","base":[22,25,17,20,12],"org":[],"requires":{"flat":[[20,22,25],[12,24],[0,12,22,25],[12,16,22],[2,5,22],[20,22,25],[20,22,25],[],[22],[],[11,12],[2,20,22,25],[22],[],[22,25],[22,25],[22],[22],[13],[20,22,25],[22,25],[22,25],[],[20,22,25],[],[22],[22],[16,22,25],[22],[22]],"tiered":[[20,22,25],[12,24],[0,12,22,25],[12,16,22],[2,5,22],[20,22,25],[20,22,25],[],[22],[],[11,12],[2,20,22,25],[22],[],[22,25],[22,25],[22],[22],[13],[20,22,25],[22,25],[22,25],[],[20,22,25],[],[22],[22],[16,22,25],[22],[22]]},"blocks":[{"title":"Resource group","service":"Azure Resource Manager","layer":"ground","line":"One named home for everything in an environment, with the required tags.","units":[22]},{"title":"Private network","service":"Virtual Network","layer":"network","line":"Subnets for each job. Everything else plugs into this.","units":[25]},{"title":"Default-deny rules","service":"Network security groups","layer":"network","line":"Traffic is refused unless a rule in code allows it.","units":[17]},{"title":"Private names","service":"Private DNS zones","layer":"network","line":"Lets services find each other without using public addresses.","units":[20]},{"title":"Shared hub network","service":"Hub virtual network","layer":"network","line":"One place for services that several teams share.","units":[16]},{"title":"Hub connections","service":"Virtual network peering","layer":"network","line":"Joins each team’s network to the hub, in both directions.","units":[27]},{"title":"Inspected outbound traffic","service":"Azure Firewall","layer":"network","line":"Only the outside addresses you list can be reached.","units":[3]},{"title":"Web firewall rules","service":"Web Application Firewall policy","layer":"network","line":"OWASP and bot rules in blocking mode, ready to attach to your public entry point.","units":[29]},{"title":"Office connection","service":"VPN gateway","layer":"network","line":"An encrypted link to an office or another cloud.","units":[28]},{"title":"Secrets and keys","service":"Key Vault","layer":"identity","line":"Private, with purge protection on. Apps read secrets from here, not from files.","units":[11]},{"title":"Pipeline sign-in","service":"Federated identity","layer":"identity","line":"Your pipeline signs in with a short-lived token, so no cloud key is stored.","units":[8]},{"title":"PostgreSQL","service":"Database for PostgreSQL","layer":"data","line":"No public endpoint. Sign-in through your directory.","units":[19]},{"title":"File storage","service":"Blob Storage","layer":"data","line":"No public access, and shared account keys are off.","units":[6]},{"title":"Data lake storage","service":"Data Lake Storage Gen2","layer":"data","line":"Folder-based storage for analytics, with no public access.","units":[23]},{"title":"Kubernetes cluster","service":"AKS","layer":"run","line":"Private cluster. Each app gets its own identity instead of a shared key.","units":[2]},{"title":"Image registry","service":"Container Registry","layer":"run","line":"Holds your container images. Reached privately only.","units":[0]},{"title":"Log store","service":"Log Analytics","layer":"watch","line":"One place where the cluster and services send their logs.","units":[12]},{"title":"Spend alerts","service":"Cost Management budgets","layer":"watch","line":"A monthly budget with staged alerts and a warning on unusual spend.","units":[7]},{"title":"Security findings","service":"Defender for Cloud","layer":"watch","line":"Turns on Microsoft’s security checks and sets who gets told.","units":[9]},{"title":"Audit log archive","service":"Activity Log archive","layer":"watch","line":"Who changed what, kept in storage that can’t be edited.","units":[1]},{"title":"Service diagnostics","service":"Azure Monitor diagnostics","layer":"watch","line":"Sends each service’s own logs and metrics to the log store.","units":[10]},{"title":"Management groups","service":"Management groups","layer":"ground","line":"Sorts subscriptions into groups, so rules apply to all of them at once.","units":[13]},{"title":"Company-wide rules","service":"Azure Policy","layer":"ground","line":"Allowed regions, no public storage and required tags. Starts in report-only mode.","units":[18]},{"title":"New subscriptions","service":"Subscription vending","layer":"ground","line":"Creates subscriptions from code, already in the right group.","units":[24]}]},"aws":{"name":"AWS","base":[8,18,15,12,6,3],"org":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44],"requires":{"flat":[[],[8],[],[6],[5,6],[6,8,18],[],[18],[],[],[18],[5,6,8,18],[18],[5,6],[5,6],[18],[],[18],[8],[18],[18,21],[8],[18],[],[25,27,33],[27,33],[33],[33],[33],[33],[33],[26,29,30],[24,25],[],[33],[33],[33],[33],[33],[33],[33],[26,28,29,30],[28,41,17],[28,41],[28,41]],"tiered":[[26],[26,31,8],[26],[6,26],[5,6,26],[6,26,8,18],[26],[26,18],[26],[26],[26,18],[5,6,26,8,18],[26,18],[5,6,26],[5,6,26],[26,18],[26],[26,41,18],[26,8],[26,18],[26,18,21],[26,8],[26,18],[26],[25,27,33],[27,33],[33],[33],[33],[33],[33],[26,29,30],[24,25],[],[33],[33],[33],[33],[33],[33],[33],[26,28,29,30],[28,41,17],[28,41],[28,41]]},"blocks":[{"title":"Permission ceiling","service":"IAM permissions boundary","layer":"identity","line":"Caps what the pipeline’s roles can ever do, including to themselves.","units":[8]},{"title":"Private network","service":"VPC","layer":"network","line":"Public and private subnets, outbound access and flow logs.","units":[18]},{"title":"Default-deny rules","service":"Security groups","layer":"network","line":"Traffic is refused unless a rule in code allows it.","units":[15]},{"title":"Private names","service":"Route 53 private zone","layer":"network","line":"Lets services find each other without using public addresses.","units":[12]},{"title":"Network hub link","service":"Transit Gateway attachment","layer":"network","line":"Plugs this network into a hub shared by your accounts.","units":[17]},{"title":"Network hub","service":"Transit Gateway","layer":"network","line":"One hub in its own account. It accepts each environment’s link explicitly.","units":[41,42,44,43]},{"title":"Inspected outbound traffic","service":"Network Firewall","layer":"network","line":"Only the outside addresses you list can be reached.","units":[7]},{"title":"Web firewall rules","service":"AWS WAF","layer":"network","line":"Managed rule sets and a rate limit, ready to attach to your load balancer.","units":[23]},{"title":"Office connection","service":"Site-to-Site VPN","layer":"network","line":"An encrypted link to an office or another cloud.","units":[22]},{"title":"Encryption key","service":"KMS","layer":"identity","line":"Your own key, rotated for you, used by the services below it.","units":[6]},{"title":"Secrets","service":"Secrets Manager","layer":"identity","line":"A private place for passwords and tokens. The code never holds the value.","units":[14]},{"title":"Pipeline sign-in","service":"IAM OIDC roles","layer":"identity","line":"Your pipeline signs in with a short-lived token, so no cloud key is stored.","units":[1,31]},{"title":"PostgreSQL","service":"RDS for PostgreSQL","layer":"data","line":"Private and encrypted, with its master password managed by AWS.","units":[11]},{"title":"File storage","service":"S3","layer":"data","line":"Public access blocked at every level, encrypted and versioned.","units":[13]},{"title":"Kubernetes cluster","service":"EKS","layer":"run","line":"Private cluster with encrypted secrets and one managed group of machines.","units":[5]},{"title":"Image registry","service":"ECR","layer":"run","line":"Holds your container images and scans each one when it arrives.","units":[4]},{"title":"Log store","service":"CloudWatch Logs","layer":"watch","line":"Encrypted logs with a set retention time.","units":[3]},{"title":"Spend alerts","service":"AWS Budgets","layer":"watch","line":"A monthly budget with staged alerts and a warning on unusual spend.","units":[0]},{"title":"Security findings","service":"Security Hub","layer":"watch","line":"Collects security findings for the account in one list.","units":[16]},{"title":"Organisation audit trail","service":"CloudTrail","layer":"watch","line":"Who changed what in every account, kept in a separate log account.","units":[32,24,25]},{"title":"Organisation","service":"AWS Organizations","layer":"ground","line":"The top of the tree that accounts and rules hang from.","units":[33]},{"title":"Separate accounts","service":"Member accounts","layer":"ground","line":"Dev, staging, production, network and logs each get their own account.","units":[26,30,29,28,27]},{"title":"Company-wide rules","service":"Service control and tag policies","layer":"ground","line":"Allowed regions, no root user, a protected audit trail and required tags.","units":[34,35,36,37,38,39,40]}]},"gcp":{"name":"Google Cloud","base":[17,21,8,4,12,13,14],"org":[25,26,27,28,29,30,31,32,33,34,35,36],"requires":{"flat":[[10,12],[17],[17],[],[21],[21],[10,12,21],[21],[21],[10,12],[12,21],[21],[17],[12],[17],[21],[21],[],[12,17],[10,12],[21],[17],[21,24],[],[],[32],[25,32],[],[26,32],[],[],[27],[27],[27],[27],[27],[33]],"tiered":[[10,12],[17],[17],[],[21],[21],[10,12,21],[21],[21],[10,12],[12,21],[21],[17],[12],[17],[36,21],[21],[],[12,17],[10,12],[21],[17],[21,24],[],[],[32],[25,32],[],[26,32],[],[],[27],[27],[27],[27],[27],[33]]},"blocks":[{"title":"Project services","service":"Google Cloud APIs","layer":"ground","line":"Switches on the Google services the rest of the stack uses.","units":[17]},{"title":"Private network","service":"VPC","layer":"network","line":"Private subnets sized for a cluster, with outbound access and flow logs.","units":[21]},{"title":"Default-deny rules","service":"Firewall rules","layer":"network","line":"Outbound traffic is refused unless a rule in code allows it.","units":[8]},{"title":"Private names","service":"Cloud DNS private zone","layer":"network","line":"Lets services find each other without using public addresses.","units":[4]},{"title":"Shared services network","service":"Second VPC","layer":"network","line":"A separate network for services that several teams share.","units":[24]},{"title":"Network connections","service":"VPC peering","layer":"network","line":"Joins the team and shared networks, in both directions.","units":[22]},{"title":"Network hub","service":"Network Connectivity Center","layer":"network","line":"A central hub, so many networks connect without a web of links.","units":[36,15]},{"title":"Web firewall rules","service":"Cloud Armor","layer":"network","line":"Web attack rules and an optional rate limit, ready to attach to your load balancer.","units":[3]},{"title":"Office connection","service":"HA VPN","layer":"network","line":"An encrypted link to an office or another cloud.","units":[11]},{"title":"Encryption key","service":"Cloud KMS","layer":"identity","line":"Your own key, rotated for you, used by the services below it.","units":[12]},{"title":"Secrets","service":"Secret Manager","layer":"identity","line":"A private place for passwords and tokens. The code never holds the value.","units":[19]},{"title":"Pipeline sign-in","service":"Workload Identity Federation","layer":"identity","line":"Your pipeline signs in with a short-lived token, so no cloud key is stored.","units":[2]},{"title":"PostgreSQL","service":"Cloud SQL for PostgreSQL","layer":"data","line":"Private address only, encrypted with your own key.","units":[6]},{"title":"File storage","service":"Cloud Storage","layer":"data","line":"Public access prevented, encrypted and versioned.","units":[9]},{"title":"Kubernetes cluster","service":"GKE","layer":"run","line":"Private cluster, managed only from the addresses you list.","units":[10]},{"title":"Image registry","service":"Artifact Registry","layer":"run","line":"Holds your container images. A published tag can’t be changed.","units":[0]},{"title":"Log store","service":"Cloud Logging","layer":"watch","line":"A log store with a set retention time, and the route that fills it.","units":[13,14]},{"title":"Spend alerts","service":"Billing budgets","layer":"watch","line":"A budget with staged alerts by email.","units":[1]},{"title":"Security findings","service":"Security Command Center export","layer":"watch","line":"Keeps security findings in a table you can query.","units":[18]},{"title":"Organisation audit log","service":"Organisation log sink","layer":"watch","line":"Audit logs from every project, kept in a separate log project.","units":[28,26,25]},{"title":"Folders","service":"Resource Manager folders","layer":"ground","line":"Sorts projects by environment, so rules apply to a whole group.","units":[27]},{"title":"Separate projects","service":"Projects","layer":"ground","line":"Dev, staging, production, network and logs each get their own project.","units":[31,35,34,33,32]},{"title":"Company-wide rules","service":"Organisation policies and tags","layer":"ground","line":"Limits and required tags, enforced above every project.","units":[29,30]}]}},"sizes":[{"id":"one","title":"One team","hint":"One product, one network","adds":{"azure":[],"aws":[],"gcp":[]}},{"id":"several","title":"Several teams","hint":"Adds a shared network that each team’s network joins","adds":{"azure":[16,27],"aws":[17],"gcp":[24,22]}},{"id":"regulated","title":"Large or regulated","hint":"Adds separate accounts, company-wide rules and an audit archive","adds":{"azure":[16,27,13,18,24,1,10],"aws":[33,26,30,29,41,17,34,35,36,37,38,39,40,27,28,25,24,32,42,44,43],"gcp":[24,22,27,33,32,31,35,34,29,30,25,26,28,36,15]}}],"needs":[{"id":"containers","title":"Apps in containers","hint":"A private Kubernetes cluster and a place for your images","units":{"azure":[2,0,11],"aws":[5,4,14],"gcp":[10,0,19]}},{"id":"postgres","title":"A PostgreSQL database","hint":"Managed and private","units":{"azure":[19],"aws":[11],"gcp":[6]}},{"id":"files","title":"File storage","hint":"For uploads, exports and backups","units":{"azure":[6],"aws":[13],"gcp":[9]}},{"id":"lake","title":"A data lake","hint":"Folder-based storage for analytics","units":{"azure":[23]}},{"id":"web","title":"A public website or API","hint":"Adds web firewall rules","units":{"azure":[29],"aws":[23],"gcp":[3]}},{"id":"office","title":"A link to our office","hint":"Encrypted, site to site","units":{"azure":[28],"aws":[22],"gcp":[11]}},{"id":"outbound","title":"Control over outbound traffic","hint":"Only listed addresses can be reached","units":{"azure":[3],"aws":[7]}},{"id":"spend","title":"Spend alerts","hint":"Before the bill arrives","units":{"azure":[7],"aws":[0],"gcp":[1]}},{"id":"findings","title":"Security findings","hint":"The cloud’s own security checks, switched on","units":{"azure":[9],"aws":[16],"gcp":[18]}},{"id":"keyless","title":"No stored cloud keys","hint":"The pipeline signs in with a short-lived token","units":{"azure":[8],"aws":[1],"gcp":[2]}}]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const framed = self !== top;
+let answers = Stack.parse(DATA, location.hash.length > 1 && location.hash.includes('-') ? location.hash : DATA.presets[0].slug);
+let before = null;
+let open = new Set();
+
+/* ---------- questions ---------- */
+const option = (type, name, value, title, hint, checked, off) =>
+  `<label class="opt${off ? ' off' : ''}"><input type="${type}" name="${name}" id="${name}-${value}" value="${value}"${checked ? ' checked' : ''}${off ? ' disabled' : ''}><b>${esc(title)}</b>${hint ? `<small>${esc(hint)}</small>` : ''}</label>`;
+const group = (cls, title, options) => `<fieldset class="${cls}"><legend>${esc(title)}</legend>${options.join('')}</fieldset>`;
+
+function drawForm() {
+  const a = answers, building = a.goal !== 'exit', focus = document.activeElement?.id;
+  const kit = a.extras.includes('kit');
+  const goals = [['new', 'Build something new', 'A clean platform for your apps'], ['exit', 'Be able to leave a cloud', 'A way out that has been rehearsed'], ['both', 'Both', 'Build it with the way out included']];
+  let html = group('', 'What do you want to do?', goals.map(g => option('radio', 'goal', ...g, a.goal === g[0])));
+  html += group('across', building ? 'On which cloud?' : 'Which cloud are you on?', Object.entries(DATA.clouds).map(([id, c]) => option('radio', 'cloud', id, c.name, '', a.cloud === id)));
+  if (building) {
+    html += group('', 'Who is it for?', DATA.sizes.map(s => option('radio', 'size', s.id, s.title, s.hint, a.size === s.id)));
+    html += group('list2', 'What do you need?', DATA.needs.map(n => {
+      const on = Stack.offers(DATA, a.cloud, n.id);
+      return option('checkbox', 'need', n.id, n.title, on ? n.hint : `We don’t have this for ${DATA.clouds[a.cloud].name} yet`, on && a.needs.includes(n.id), !on);
+    }));
+  }
+  const extras = DATA.extras.filter(e => building || e.id === 'portal');
+  html += group('', building ? 'What should come with it?' : 'Where should the results live?', extras.map(e => option('checkbox', 'extra', e.id, e.title, e.hint, a.extras.includes(e.id))));
+  if (building && kit) html += group('', 'Which log store on the cluster?', [option('radio', 'logs', 'victoria', 'VictoriaLogs', 'Our default', a.logs === 'victoria'), option('radio', 'logs', 'loki', 'Loki', 'If your team already knows it', a.logs === 'loki')]);
+  $('form').innerHTML = html;
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+
+$('form').addEventListener('submit', e => e.preventDefault());
+$('form').addEventListener('change', e => {
+  const { name, value, checked } = e.target;
+  const toggle = list => checked ? [...list, value] : list.filter(x => x !== value);
+  const next = { ...answers };
+  if (name === 'need') next.needs = toggle(next.needs);
+  else if (name === 'extra') next.extras = toggle(next.extras);
+  else next[name] = value;
+  set(next);
+});
+$('presets').insertAdjacentHTML('beforeend', DATA.presets.map((p, i) => `<button type="button" class="btn alt small" data-i="${i}">${esc(p.title)}</button>`).join(''));
+$('presets').addEventListener('click', e => { const i = e.target.dataset.i; if (i) set(Stack.parse(DATA, DATA.presets[i].slug)); });
+
+/* ---------- the drawing: one slab per layer, one cube per block ---------- */
+function slab(blocks) {
+  const n = Math.max(2, Math.ceil(Math.sqrt(blocks.length))), W = 104, H = 46, cx = 105, top = 26;
+  const at = (x, y) => [cx + (x - y) * W / n, top + (x + y) * H / n];
+  const pts = list => list.map(p => p.map(v => v.toFixed(1)).join()).join(' ');
+  const poly = (list, fill, cls) => `<polygon class="${cls}" fill="${fill}" points="${pts(list)}"/>`;
+  const down = ([x, y], d) => [x, y + d];
+  const l = at(0, n), b = at(n, n), r = at(n, 0), t = at(0, 0);
+  let out = poly([l, b, down(b, 9), down(l, 9)], 'var(--raised)', 'slab') + poly([b, r, down(r, 9), down(b, 9)], 'var(--raised)', 'slab') + poly([t, r, b, l], 'var(--surface)', 'slab');
+  const h = Math.min(24, 60 / n), g = .16;
+  blocks.map((k, i) => ({ k, x: i % n, y: Math.floor(i / n) })).sort((p, q) => p.x + p.y - q.x - q.y).forEach(({ k, x, y }) => {
+    const c = [at(x + g, y + g), at(x + 1 - g, y + g), at(x + 1 - g, y + 1 - g), at(x + g, y + 1 - g)], u = c.map(p => down(p, -h));
+    const [lit, left, right] = k.solid ? ['var(--lit)', 'var(--side)', 'var(--deep)'] : ['var(--surface)', 'var(--raised)', 'var(--ground)'];
+    out += poly([u[3], u[2], c[2], c[3]], left, 'cube') + poly([u[2], u[1], c[1], c[2]], right, 'cube') + poly(u, lit, 'cube');
+  });
+  return `<svg viewBox="0 0 210 130" aria-hidden="true">${out}</svg>`;
+}
+
+/* ---------- results ---------- */
+const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const page = () => location.href.split('#')[0];
+const link = () => framed || !/^https?:/.test(location.protocol) ? '' : `${page()}#${Stack.slug(answers)}`;
+
+function draw() {
+  const r = Stack.resolve(DATA, answers), cloud = DATA.clouds[answers.cloud].name;
+  const names = r.blocks.map(b => `${b.layer}/${b.title}`);
+  const added = before ? r.blocks.filter(b => !before.has(`${b.layer}/${b.title}`)) : [];
+  const gone = before ? [...before].filter(x => !names.includes(x)) : [];
+  const extra = r.blocks.filter(b => !b.solid).length;
+  $('h-stack').textContent = r.building ? `Your stack on ${cloud}` : `Your way out of ${cloud}`;
+  $('sum').textContent = `${count(r.blocks.length, 'block')}${extra ? `, ${extra} of them added for you` : ''}. Select a block to see what it does and why it’s there.`;
+  $('auto').hidden = !extra;
+  $('floors').innerHTML = r.layers.map(l => `<div class="floor">${slab(l.blocks)}<div><h3>${esc(l.title)} <span>${l.blocks.length}</span></h3><div class="tiles">${l.blocks.map(b => {
+    const id = `${b.layer}/${b.title}`;
+    return `<button type="button" class="tile${added.includes(b) ? ' new' : ''}" data-id="${esc(id)}" aria-expanded="${open.has(id)}"><i class="dot${b.solid ? ' solid' : ''}"></i><b>${esc(b.title)}</b><small>${esc(b.service)}</small><span class="more"><span>${esc(b.line)}</span><span class="muted">${esc(b.why)}.</span></span></button>`;
+  }).join('')}</div></div></div>`).join('');
+
+  $('offer').textContent = r.offer;
+  $('because').innerHTML = r.because.map(x => `<li>${esc(x)}</li>`).join('');
+  $('parts').innerHTML = r.parts.map(p => `<div class="part"><h3>${esc(DATA.parts[p].title)}</h3><span>${esc(DATA.parts[p].line)}</span><small>${esc(Stack.proof(DATA, answers, p))}</small></div>`).join('');
+  $('left').hidden = !r.leftOut.length;
+  $('left').textContent = `${r.offer} normally includes the ${r.leftOut.map(p => DATA.parts[p].title.toLowerCase()).join(' and the ')}. You left ${r.leftOut.length > 1 ? 'them' : 'it'} out, so we would price the parts you picked on their own.`;
+
+  $('text').textContent = Stack.plan(DATA, answers, link());
+  const body = [`Hello,`, '', `We made this with the stack builder: ${r.building ? 'a stack' : 'an exit plan'} on ${cloud}, closest to ${r.offer}.`, '', link() ? `Plan: ${link()}` : `Plan code: ${Stack.slug(answers)}`, '', 'About us: '].join('\n');
+  $('mail').href = `mailto:${DATA.contact}?subject=${encodeURIComponent(`Stack plan: ${r.offer} on ${cloud}`)}&body=${encodeURIComponent(body)}`;
+  $('now').textContent = `${count(r.blocks.length, 'block')}, closest to ${r.offer}`;
+  const say = (word, list) => list.length ? `${word} ${list.length > 2 ? `${list.slice(0, 2).join(', ')} and ${list.length - 2} more` : list.join(' and ')}` : '';
+  $('change').textContent = [say('Added', added.map(b => b.title)), say('Removed', gone.map(x => x.split('/')[1]))].filter(Boolean).join('. ');
+  $('go').textContent = r.building ? 'See the stack' : 'See the steps';
+  before = new Set(names);
+}
+
+$('floors').addEventListener('click', e => {
+  const t = e.target.closest('.tile');
+  if (!t) return;
+  const on = t.getAttribute('aria-expanded') !== 'true';
+  t.setAttribute('aria-expanded', on);
+  on ? open.add(t.dataset.id) : open.delete(t.dataset.id);
+});
+
+function set(next, keep) {
+  answers = next;
+  if (!keep) try { history.replaceState(null, '', `#${Stack.slug(answers)}`); } catch (e) {}
+  drawForm();
+  draw();
+}
+addEventListener('hashchange', () => { if (location.hash.includes('-')) set(Stack.parse(DATA, location.hash), true); });
+document.querySelector('.bar').addEventListener('click', e => { const id = e.target.getAttribute?.('href'); if (id) { e.preventDefault(); document.querySelector(id).scrollIntoView(); } });
+
+/* ---------- taking it away ---------- */
+const said = t => { $('said').textContent = t; };
+const copy = (text, ok) => navigator.clipboard.writeText(text).then(() => said(ok), () => { document.querySelector('details.text').open = true; said('Your browser blocked copying. The plan is below to select by hand.'); });
+$('copy').onclick = () => copy($('text').textContent, 'Plan copied.');
+$('share').onclick = () => copy(link(), 'Link copied. It opens this same stack.');
+$('save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([$('text').textContent], { type: 'text/markdown' }));
+  Object.assign(document.createElement('a'), { href: url, download: 'stack-plan.md' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  said('Saved as stack-plan.md.');
+};
+$('save').hidden = framed;
+$('share').hidden = !link();
+$('addr').textContent = DATA.contact;
+
+const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+const label = () => { $('theme').textContent = dark() ? 'Light mode' : 'Dark mode'; };
+$('theme').onclick = () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} label(); };
+$('theme').hidden = framed;
+label();
+drawForm();
+draw();
+}
+</script>
+</body>
+</html>
